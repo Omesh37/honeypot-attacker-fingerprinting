@@ -1,0 +1,71 @@
+{
+  "honeypot_checks": [
+    "cat /proc/cpuinfo",
+    "uptime",
+    "dmesg",
+    "lscpu",
+    "ls /proc",
+    "cat /proc/mounts",
+    "cat /proc/version",
+    "nproc",
+    "free",
+    "free -m",
+    "ps aux",
+    "top",
+    "df -h",
+    "lspci",
+    "lsmod",
+    "dmidecode",
+    "systemd-detect-virt",
+    "virt-what",
+    "cat /etc/issue",
+    "cat /etc/*release*",
+    "hostname",
+    "ip addr",
+    "ifconfig",
+    "netstat -tulnp",
+    "ss -tulnp",
+    "cat /proc/net/dev",
+    "arp -a",
+    "route -n",
+    "whoami",
+    "id"
+  ],
+  "canary_files": [
+    ".aws/credentials",
+    "passwords.txt",
+    "backup_keys.pem",
+    "id_rsa",
+    "database.env",
+    "config.json",
+    "secret_token.txt",
+    ".docker/config.json"
+  ],
+  "command_categories": {
+    "Discovery": [
+      "whoami", "id", "uname", "ls", "ps", "top", "free", "df", "hostname", "netstat",
+      "ss", "ip", "ifconfig", "arp", "route", "cat /etc/issue", "cat /etc/passwd",
+      "cat /etc/shadow", "cat /proc/cpuinfo", "lscpu", "uptime", "w", "last"
+    ],
+    "Tool Transfer": [
+      "wget", "curl", "tftp", "ftp", "scp", "rsync", "nc", "ncat", "netcat", "socat"
+    ],
+    "Permission Change": [
+      "chmod", "chown", "chgrp", "setfacl", "umask"
+    ],
+    "Execution": [
+      "./", "sh", "bash", "zsh", "python", "python3", "perl", "ruby", "nohup", "eval"
+    ],
+    "Persistence": [
+      "crontab", ".bashrc", ".profile", ".bash_profile", "systemctl enable",
+      "/etc/cron", "authorized_keys", "/etc/rc.local"
+    ],
+    "Cleanup": [
+      "rm", "history -c", "shred", "truncate", "killall", "pkill", "rmdir"
+    ],
+    "Honeypot-check": [
+      "cat /proc/cpuinfo", "uptime", "dmesg", "lscpu", "ls /proc", "cat /proc/mounts",
+      "nproc", "free", "systemd-detect-virt", "virt-what", "dmidecode", "lspci"
+    ]
+  }
+}

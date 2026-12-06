@@ -1,0 +1,11 @@
+/data/raw/
+/data/processed/
+/export/
+/configs/active_canaries.json
+/honeyfs/root/passwords.txt
+/honeyfs/root/.aws/credentials
+/honeyfs/var/www/.env
+.env
+__pycache__/
+*.py[cod]
+.venv/

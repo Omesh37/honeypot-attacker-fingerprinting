@@ -1,0 +1,57 @@
+<!--
+  Wazuh Custom Rules for Honeypot Attacker Fingerprinting Deception Network
+  Location on Wazuh Server: /var/ossec/etc/rules/local_rules.xml
+-->
+
+<group name="honeypot,cowrie,fingerprinting,">
+
+  <!-- Rule 100200: Base Cowrie Session Closed Event -->
+  <rule id="100200" level="3">
+    <decoded_as>json</decoded_as>
+    <field name="eventid">cowrie.session.closed</field>
+    <description>Cowrie honeypot attacker session ended.</description>
+  </rule>
+
+  <!-- Rule 100201: High Anomaly Score / Novel Attack Pattern -->
+  <rule id="100201" level="12">
+    <if_sid>100200</if_sid>
+    <field name="alert_level">HIGH</field>
+    <description>CRITICAL ALERT: Novel Attacker Pattern detected on honeypot (High Centroid Distance / Isolation Forest Anomaly).</description>
+    <mitre>
+      <id>T1588</id>
+      <id>T1059</id>
+    </mitre>
+  </rule>
+
+  <!-- Rule 100202: Deception Canary Triggered -->
+  <rule id="100202" level="14">
+    <if_sid>100200</if_sid>
+    <field name="canary_triggered">1</field>
+    <description>CRITICAL ALERT: Deception Canary Token opened! Attacker accessed fake credentials or sensitive keys (~/.aws/credentials or passwords.txt).</description>
+    <mitre>
+      <id>T1552</id>
+      <id>T1081</id>
+    </mitre>
+  </rule>
+
+  <!-- Rule 100203: Multi-Modality Disagreement / Bot-to-Human Handover -->
+  <rule id="100203" level="10">
+    <if_sid>100200</if_sid>
+    <field name="disagreement_score">2</field>
+    <description>HIGH WARNING: Multi-Modality Fingerprint Disagreement (Score 2) - Suspected Bot-to-Human Operator Handover or Tool Drift.</description>
+    <mitre>
+      <id>T1059.004</id>
+    </mitre>
+  </rule>
+
+  <!-- Rule 100204: Intensive Honeypot Evasion Probing -->
+  <rule id="100204" level="8">
+    <if_sid>100200</if_sid>
+    <field name="honeypot_checks">3</field>
+    <description>WARNING: Attacker executed 3+ anti-sandbox/anti-honeypot reconnaissance commands (/proc/cpuinfo, uptime, lscpu, dmesg).</description>
+    <mitre>
+      <id>T1497</id>
+    </mitre>
+  </rule>
+
+</group>

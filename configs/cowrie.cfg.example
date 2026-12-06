@@ -1,0 +1,37 @@
+# ==============================================================================
+# Cowrie Honeypot Configuration File
+# Optimized for high-interaction realism and attacker fingerprinting
+# ==============================================================================
+
+[honeypot]
+hostname = prod-api-gateway-01
+sensor_name = honeypot-node-alpha
+
+# Emulated Linux release details
+kernel_version = 5.15.0-89-generic
+kernel_build_string = #99-Ubuntu SMP Mon Oct 30 20:42:41 UTC 2023
+hardware_platform = x86_64
+operating_system = GNU/Linux
+
+# Interactive session limits
+auth_class = UserDB
+download_limit_size = 104857600
+ttylog = true
+ttylog_path = var/lib/cowrie/tty
+
+[ssh]
+enabled = true
+listen_endpoints = tcp:2222:interface=0.0.0.0
+version = SSH-2.0-OpenSSH_8.9p1 Ubuntu-3ubuntu0.4
+
+[telnet]
+enabled = false
+
+[output_jsonlog]
+enabled = true
+logfile = var/log/cowrie/cowrie.json
+epoch_timestamp = true
+
+[shell]
+filesystem = share/cowrie/fs.pickle
+arch = linux-x64-lsb
